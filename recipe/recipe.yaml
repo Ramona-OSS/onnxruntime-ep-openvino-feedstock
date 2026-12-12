@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.8.1"
+  version: "1.9.0"
 
 package:
   name: onnxruntime-ep-openvino
@@ -9,14 +9,14 @@ package:
 
 source:
   url: https://github.com/onnxruntime/onnxruntime-ep-openvino/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: c19d9ce0d462d0cb67761b0eb1766972a3f2f5943a2c62c2226bfca63ab0ff4f
+  sha256: 391729b6e42432a4972d4f1df0722e4bedb5ab258cc325af5ba34d7caf97ad88
   patches:
     - patches/0001-use-conda-forge-gsl-and-nlohmann-json.patch
     - patches/0002-option-to-skip-bundling-runtime-libraries.patch
     - patches/0003-use-stable-epcontextconfig-with-ort-1.31.patch
 
 build:
-  number: 2
+  number: 0
   skip:
     - not x86_64
     - osx
