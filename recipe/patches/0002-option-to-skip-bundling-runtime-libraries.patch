@@ -41,11 +41,11 @@ index 2227561..6c50218 100644
  add_subdirectory(plugin)
  
 diff --git a/cmake/openvino.cmake b/cmake/openvino.cmake
-index f4e70b5..a1b228a 100644
+index c47a08b..1ce734e 100644
 --- a/cmake/openvino.cmake
 +++ b/cmake/openvino.cmake
-@@ -34,6 +34,10 @@ endif()
- find_package(OpenVINO 2026.4 REQUIRED COMPONENTS Runtime ONNX)
+@@ -38,6 +38,10 @@ if(OpenVINO_VERSION VERSION_LESS "2026.4")
+ endif()
  message(STATUS "Found OpenVINO: ${OpenVINO_VERSION}")
  
 +if(NOT OVEP_PLUGIN_BUNDLE_RUNTIME)
@@ -56,10 +56,10 @@ index f4e70b5..a1b228a 100644
  # Enumerate OV and TBB binaries for install and SxS manifest embedding.
  #
 diff --git a/plugin/CMakeLists.txt b/plugin/CMakeLists.txt
-index 387861b..13246c8 100644
+index 9b7c7b5..ab30e97 100644
 --- a/plugin/CMakeLists.txt
 +++ b/plugin/CMakeLists.txt
-@@ -83,7 +83,7 @@ endif()
+@@ -102,7 +102,7 @@ endif()
  
  install(TARGETS ${TARGET_NAME} RUNTIME DESTINATION "$<CONFIG>/bin" LIBRARY DESTINATION "$<CONFIG>/lib")
  

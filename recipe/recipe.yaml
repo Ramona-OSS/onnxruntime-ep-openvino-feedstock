@@ -13,7 +13,6 @@ source:
   patches:
     - patches/0001-use-conda-forge-gsl-and-nlohmann-json.patch
     - patches/0002-option-to-skip-bundling-runtime-libraries.patch
-    - patches/0003-use-stable-epcontextconfig-with-ort-1.31.patch
 
 build:
   number: 0
