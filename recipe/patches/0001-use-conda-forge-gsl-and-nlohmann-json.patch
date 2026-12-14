@@ -42,20 +42,20 @@ index b700476..b38b237 100644
  FetchContent_MakeAvailable(googletest)
 +endif()
 diff --git a/plugin/CMakeLists.txt b/plugin/CMakeLists.txt
-index db5d2ae..387861b 100644
+index 8fee7ba..9b7c7b5 100644
 --- a/plugin/CMakeLists.txt
 +++ b/plugin/CMakeLists.txt
-@@ -66,7 +66,7 @@ target_link_libraries(${TARGET_NAME} PRIVATE
+@@ -70,7 +70,7 @@ target_link_libraries(${TARGET_NAME} PRIVATE
      openvino::runtime
      openvino::frontend::onnx
      Microsoft.GSL::GSL
 -    nlohmann_json)
 +    nlohmann_json::nlohmann_json)
  
- # Set RPATH for Linux to find libraries in the same directory
- if(UNIX)
+ # ONNX subgraph dump is a debugging aid; OVEP_PLUGIN_PRODUCTION_BUILD omits it along with protobuf.
+ if(NOT OVEP_PLUGIN_PRODUCTION_BUILD)
 diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
-index ad1d82f..424c151 100644
+index 152b44f..57dc481 100644
 --- a/tests/CMakeLists.txt
 +++ b/tests/CMakeLists.txt
 @@ -47,7 +47,7 @@ target_link_libraries(
