@@ -1,7 +1,13 @@
+conda_build:
+  error_overlinking: true
 conda_build_tool: rattler-build
+conda_forge_output_validation: false
 github:
   branch_name: main
   tooling_branch_name: main
-conda_build:
-  error_overlinking: true
-conda_forge_output_validation: true
+  user_or_org: ramona-oss
+provider:
+  linux_64: github_actions
+upload_on_branch: main
+workflow_settings:
+  store_build_artifacts: true

@@ -15,10 +15,11 @@ source:
     - patches/0002-option-to-skip-bundling-runtime-libraries.patch
 
 build:
-  number: 0
+  # Ramona Optics: start at 100, to tell our builds from conda-forge's
+  number: 100
   skip:
-    - not x86_64
-    - osx
+    # Ramona Optics: only linux-64
+    - target_platform != "linux-64"
   script: build
 
 requirements:
